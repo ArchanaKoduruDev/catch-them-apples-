@@ -1,0 +1,45 @@
+import pgzrun
+import random
+
+WIDTH = 600
+HEIGHT = 400
+TITLE = "Catch them Apples!"
+
+Apple = Actor("apple")
+Player = Actor("player")
+
+Apple.x = 200
+Apple.y = 0
+
+Player.x = 300
+Player.y = 370
+
+score = 0
+
+def draw():
+    screen.blit("background(1)", (0, 0))
+    Apple.draw()
+    Player.draw()
+    screen.draw.text("Score: " + str(score), (10, 10))
+
+def update():
+    global score
+
+    if keyboard.left:
+        Player.x -= 5
+    if keyboard.right:
+        Player.x += 5
+
+    Apple.y += 3
+
+    if Player.colliderect(Apple):
+        score += 1
+        Apple.x = random.randint(0, 550)
+        Apple.y = 0
+
+    if Apple.y > HEIGHT:
+        score = 0
+        Apple.x = random.randint(0, 550)
+        Apple.y = 0
+
+pgzrun.go()
